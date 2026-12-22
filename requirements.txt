@@ -1,0 +1,33 @@
+# Web framework (frontend + backend + WebSocket state sync)
+reflex==0.9.7
+
+# ML / numerics
+scikit-learn==1.7.1
+numpy==2.2.5
+
+# Failure forecaster (OPTIONAL). PCA + LSTM health-index prediction lives in
+# hwsentry/forecast.py and is trained offline by train_forecaster.py. TensorFlow
+# is a large (~500 MB) dependency and can be finicky on Windows, so it is left
+# unpinned/optional: the dashboard and `python monitoring.py` run fully without
+# it -- the predictor simply reports "collecting"/"learning" and the trend-based
+# ETA still works. Install it only to enable the LSTM forecast:
+#     pip install tensorflow        # CPU build is sufficient
+# tensorflow>=2.16   # uncomment (or `pip install tensorflow`) to enable the LSTM
+
+# Notes:
+#   - smartmontools and ipmitool are OS packages, not pip packages.
+#       Debian/Kali:    sudo apt install smartmontools ipmitool
+#       RHEL/Rocky:     sudo dnf install smartmontools ipmitool
+#     Without them each collector reports an error for its source; there is
+#     no simulated fallback -- the dashboard only ever shows real readings.
+#   - Windows: install smartmontools (winget install smartmontools, or the MSI)
+#     for real drive SMART; run elevated, as raw disk access needs Administrator.
+#     If smartctl's NVMe passthrough is blocked by the storage driver (Intel
+#     VMD/RST or a vendor NVMe driver -- it fails with "IOCTL_STORAGE_QUERY_
+#     PROPERTY(NVMe) failed, Error=1"), the monitor falls back to the Windows
+#     storage stack (Get-StorageReliabilityCounter) for real Temperature/Wear.
+#     That path also needs Administrator; unelevated it reports "access denied".
+#     There is no BMC on a normal PC, so ipmitool is not used -- chassis
+#     temperatures come from WMI (ACPI thermal zones) via PowerShell, which ships
+#     with Windows and needs no install.
+#   - No extra chart dependency: Reflex bundles Recharts.

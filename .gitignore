@@ -1,0 +1,42 @@
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Reflex runtime & build state
+.states/
+.web/
+*.db
+assets/external/
+
+# Academic documents: publish the final report PDF, ignore other generated files
+*.pdf
+!Final_Major_Project_Report_VTU.pdf
+*.tex
+*.zip
+paper_figures/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Local compilers, compiled binaries & build caches
+*.exe
+agent/build/
+agent/dist/
+
+# Runtime telemetry logs, local models & OS clutter
+*.pkl
+history.csv
+schema.json
+.env
+.DS_Store
+Thumbs.db
