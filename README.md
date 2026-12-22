@@ -6,7 +6,7 @@ macOS telemetry agent, and an optional offline forecaster.
 
 ## Final report
 
-[Final Major Project Report (PDF)](Final_Major_Project_Report_VTU.pdf)
+[Final Major Project Report (PDF)](report.pdf)
 
 ## Requirements
 

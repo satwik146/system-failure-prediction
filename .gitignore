@@ -14,7 +14,7 @@ assets/external/
 
 # Academic documents: publish the final report PDF, ignore other generated files
 *.pdf
-!Final_Major_Project_Report_VTU.pdf
+!report.pdf
 *.tex
 *.zip
 paper_figures/
